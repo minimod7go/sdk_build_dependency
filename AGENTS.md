@@ -2,7 +2,7 @@
 
 ## Project overview
 
-`sdk_build_dependency` (minimod7go org) is not a code project. It is a binary dependency store: the `Managed/` folder holds 201 tracked .NET assemblies copied from the "Escape from Duckov" game install (Unity `Managed` directory: `Assembly-CSharp.dll`, `TeamSoda.Duckov.Core.dll`, `ItemStatsSystem.dll`, `UnityEngine.CoreModule.dll`, `UniTask*.dll`, `Unity.TextMeshPro.dll`, DOTween, Odin, and others, about 40 MB in total). Consumers (verified in sibling checkouts) are `Ducky.Sdk` and `SuperDucky.Connector`: their `scripts/fetch_build_dependency.sh` downloads the latest GitHub release (its `zipball_url`, i.e. the source zip at the release tag, not the `Managed.zip` asset) into a git-ignored `./Managed/`, so builds and CI do not need a game install. The README here contains only the title. The repo has no LICENSE file.
+`sdk_build_dependency` (minimod7go org) is not a code project. It is a binary dependency store: the `Managed/` folder holds 201 tracked .NET assemblies copied from the "Escape from Duckov" game install (Unity `Managed` directory: `Assembly-CSharp.dll`, `TeamSoda.Duckov.Core.dll`, `ItemStatsSystem.dll`, `UnityEngine.CoreModule.dll`, `UniTask*.dll`, `Unity.TextMeshPro.dll`, DOTween, Odin, and others, about 40 MB in total). Consumers (verified in sibling checkouts) are `Ducky.Sdk` and `SuperDucky.Connector`: their `scripts/fetch_build_dependency.sh` downloads the latest GitHub release (its `zipball_url`, i.e. the source zip at the release tag, not the `Managed.zip` asset) into a git-ignored `./Managed/`, so builds and CI do not need a game install. The README is the human overview. The repo has no LICENSE file.
 
 These DLLs are third-party and game-vendor binaries. Do not modify, decompile-and-rewrite or "clean up" them.
 
@@ -11,7 +11,8 @@ These DLLs are third-party and game-vendor binaries. Do not modify, decompile-an
 - `Managed/` - the game's managed assemblies, flat, DLL files only (no non-DLL files, no subfolders).
 - `scripts/sync_managed.sh` - refreshes `Managed/` from a local game install.
 - `.github/workflows/release.yml` - on a published GitHub Release, zips `Managed/` into `Managed.zip` and attaches it to that release (`softprops/action-gh-release@v1`).
-- `.gitignore` - ignores only `.env`.
+- `.gitea/workflows/sync-main.yml` - keeps GitHub's `main` following the NAS `main`, fast-forward only.
+- `.gitignore` - ignores `.env` and `.deja/` (local agent-session export).
 
 ## Build / test / run
 
