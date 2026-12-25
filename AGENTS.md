@@ -30,6 +30,12 @@ It requires a local, untracked `.env` at the repo root that defines `MANAGED_SOU
 - Releases are cut as GitHub Releases; the workflow then attaches `Managed.zip`. The consumers' fetch script uses the latest release's source zipball, so the latest release tag must contain a committed, up-to-date `Managed/`.
 - Update flow (derived from the script and workflow): run `scripts/sync_managed.sh` against the new game install, review `git status`, commit, then publish a GitHub Release so the workflow attaches `Managed.zip`.
 
+## Git
+
+- Workflow form `local-hub-source` (from `.hagicode/project.yaml`). Default branch `main`. `origin` is the local hub; `github` is the public host.
+- Commit on `main` and push `origin`. `.gitea/workflows/sync-main.yml` then fast-forwards GitHub's `main` to the hub's `main`, on each push to `main` and every 30 minutes.
+- Do not push to `github` directly and never force-push. The sync fails on a diverged GitHub `main` instead of overwriting it.
+
 ## Gotchas
 
 - Large binary diffs: every update rewrites DLLs in git history, so the repo grows. Do not commit unrelated binaries or intermediate files into `Managed/`; the sync deletes anything that is not in the game folder.
